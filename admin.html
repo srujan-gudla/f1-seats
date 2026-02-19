@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seats Admin</title>
+
+<style>
+body{
+font-family:Arial;
+padding:40px;
+}
+button{
+font-size:20px;
+padding:15px 25px;
+margin:10px;
+}
+#current{
+font-size:24px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Seats Control</h2>
+
+<button onclick="change(-1)">Seat Used (-1)</button>
+<button onclick="change(1)">Undo (+1)</button>
+
+<div id="current"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBHiQVWfKIeC1CMcCouhamqelWpcvoj78Y",
+  authDomain: "f1-seats.firebaseapp.com",
+  databaseURL: "https://f1-seats-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "f1-seats",
+  storageBucket: "f1-seats.firebasestorage.app",
+  messagingSenderId: "171117237102",
+  appId: "1:171117237102:web:62cbd19c99c0095d69677f"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const seatRef = ref(db,"seatsLeft");
+
+onValue(seatRef,s=>current.innerText="Current: "+s.val());
+
+window.change = (delta)=>{
+runTransaction(seatRef,(current)=>{
+return (current || 0) + delta;
+});
+};
+</script>
+
+</body>
+</html>
